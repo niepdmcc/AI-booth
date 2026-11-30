@@ -314,8 +314,13 @@ function curIdle(){
   .promo.open .pr-list li{animation:prIn .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.9s + var(--i) * .1s)}
   @keyframes prIn{to{opacity:1;transform:none}}
   .pr-list .n{flex:none;font-size:1.25em;font-weight:400;color:#5fe3bf;min-width:1.6em;font-variant-numeric:tabular-nums}
-  .pr-list .flag{font-weight:600}
-  .pr-list .tag{flex:none;margin-inline-start:auto;font-size:.74em;font-weight:600;letter-spacing:.08em;padding:.25em .75em;
+  /* الشهادة ثم «تشمل المقررات التالية» */
+  .pr-cert{display:flex;align-items:flex-start;gap:2.4cqi;font-size:3.5cqi;line-height:1.4;padding-top:.4cqi}
+  .pr-cert strong{font-weight:600}
+  .pr-cert-sub{margin:1.6cqi 0 .4cqi;font-size:2.7cqi;color:#7ff0cf}
+  .pr-cert,.pr-cert-sub{opacity:0;transform:translateX(-14px)}
+  .promo.open .pr-cert,.promo.open .pr-cert-sub{animation:prIn .6s .8s cubic-bezier(.2,.8,.2,1) forwards}
+  .pr-box .tag{flex:none;margin-inline-start:auto;margin-top:.2em;font-size:.7em;font-weight:600;letter-spacing:.08em;padding:.25em .75em;
     border:1.5px solid #5fe3bf;border-radius:.5em;color:#5fe3bf}
 
   /* أسفل البوستر */
@@ -338,7 +343,7 @@ function curIdle(){
 
   /* الشاشات العريضة: عمودان */
   @media (min-aspect-ratio:5/4){
-    .pr-card{width:min(100%,1480px,calc(100vh * 1.55));padding:4.2cqi 4cqi 0}
+    .pr-card{width:min(100%,1480px,calc(100vh * 1.48));padding:4.2cqi 4cqi 0}
     .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:4cqi;align-items:start}
     .pr-kicker{font-size:4.2cqi}.pr-title{font-size:4.3cqi}.pr-lead{font-size:1.75cqi;margin-top:1.6cqi}
     .pr-box{margin-top:2.8cqi}.pr-grid>.pr-box{margin-top:0}
@@ -346,6 +351,7 @@ function curIdle(){
     .pr-body{padding:.6cqi 2.1cqi 2cqi}
     .pr-now-name{font-size:2.6cqi}.pr-now-sub{font-size:1.5cqi}
     .pr-list li{font-size:1.72cqi;padding:1.05cqi 0;gap:1.5cqi}
+    .pr-cert{font-size:2cqi;gap:1.4cqi}.pr-cert-sub{font-size:1.55cqi;margin:.9cqi 0 .2cqi}
     .pr-foot{margin-top:2.6cqi}.pr-follow b{font-size:1.9cqi}.pr-handles{gap:1.8cqi;margin-top:.8cqi}.pr-handles img{height:clamp(12px,1.1cqi,18px)}
     .pr-go{font-size:1.75cqi}
     .pr-base{margin-top:2.4cqi;padding:1.6cqi 0 2cqi;font-size:1.35cqi}.pr-base img{height:clamp(30px,3.4cqi,56px)}
@@ -390,13 +396,14 @@ function curIdle(){
 <script>
 /* إعلان البرامج: يظهر عند فتح المنصة، ويرجع له الزائر من زر «برامج قادمة»، ويعود تلقائياً بعد دقيقة بدون لمس */
 (function(){
-  const UPCOMING = [
-    ['الشهادة المهنية الاحترافية في التدريس المعزز بالذكاء الاصطناعي','AAT'],
-    ['أساسيات الذكاء الاصطناعي في التدريس'],
-    ['الذكاء الاصطناعي في التعليم: من المفاهيم إلى التطبيق الصفي'],
-    ['تصميم وتكامل أنشطة التعليم الذكية باستخدام الذكاء الاصطناعي'],
-    ['تصميم التقويمات الرقمية ودعم المتعلمين'],
-    ['تحليل البيانات والتحليلات الذكية في التعليم']
+  // الشهادة القادمة ومقرراتها
+  const CERT = { title:'الشهادة المهنية الاحترافية في التدريس المعزز بالذكاء الاصطناعي', tag:'AAT' };
+  const COURSES = [
+    'أساسيات الذكاء الاصطناعي في التدريس',
+    'الذكاء الاصطناعي في التعليم: من المفاهيم إلى التطبيق الصفي',
+    'تصميم وتكامل أنشطة التعليم الذكية باستخدام الذكاء الاصطناعي',
+    'تصميم التقويمات الرقمية ودعم المتعلمين',
+    'تحليل البيانات والتحليلات الذكية في التعليم'
   ];
   const CURRENT = 'الذكاء الاصطناعي التوليدي في التعليم';
   const AUTO_CLOSE = 40000;   // يغلق الإعلان تلقائياً بعد 40 ثانية بدون لمس
@@ -426,9 +433,11 @@ function curIdle(){
               <div class="pr-body"><strong class="pr-now-name">${CURRENT}</strong><span class="pr-now-sub">برنامج حالي يمكنكم الالتحاق به</span></div></section>
           </div>
           <section class="pr-box soon"><svg class="pr-frame" preserveAspectRatio="none"><path pathLength="1"/></svg>
-            <h3 class="pr-tab">برامج قادمة قريباً</h3>
-            <div class="pr-body"><ol class="pr-list">${UPCOMING.map(([t,tag],i)=>
-              `<li class="${tag?'flag':''}" style="--i:${i}"><span class="n">${pad(i+1)}</span><span>${t}</span>${tag?`<span class="tag">${tag}</span>`:''}</li>`).join('')}</ol></div></section>
+            <h3 class="pr-tab">شهادة قادمة</h3>
+            <div class="pr-body">
+              <div class="pr-cert"><strong>${CERT.title}</strong><span class="tag">${CERT.tag}</span></div>
+              <p class="pr-cert-sub">تشمل المقررات التالية:</p>
+              <ol class="pr-list">${COURSES.map((t,i)=>`<li style="--i:${i}"><span class="n">${pad(i+1)}</span><span>${t}</span></li>`).join('')}</ol></div></section>
         </div>
         <div class="pr-foot">
           <div class="pr-follow"><b>ترقّبونا على منصات المعهد</b><div class="pr-handles">${handles}</div></div>
@@ -438,7 +447,7 @@ function curIdle(){
       </div>`;
     const b = document.createElement('button');
     b.className = 'pill pr-btn gone'; b.setAttribute('aria-label','عرض برامج الذكاء الاصطناعي');
-    b.innerHTML = `<span class="sh"></span>${spark}<span class="lbl"><span>برامج</span><span>الذكاء الاصطناعي</span></span><b>${UPCOMING.length}</b>`;
+    b.innerHTML = `<span class="sh"></span>${spark}<span class="lbl"><span>برامج</span><span>الذكاء الاصطناعي</span></span><b>${COURSES.length}</b>`;
     document.body.append(p, b);
 
     const card = p.querySelector('.pr-card'), bar = p.querySelector('.pr-go i');
@@ -473,7 +482,7 @@ function curIdle(){
       return `translate(${dx}px,${dy}px) scale(.06)`;
     }
     function replay(){   // إعادة تشغيل حركات الظهور
-      p.querySelectorAll('.pr-kicker,.pr-title,.pr-lead,.pr-list li,.pr-frame path,.pr-sweep').forEach(el => {
+      p.querySelectorAll('.pr-kicker,.pr-title,.pr-lead,.pr-cert,.pr-cert-sub,.pr-list li,.pr-frame path,.pr-sweep').forEach(el => {
         el.style.animation = 'none'; void el.getBoundingClientRect(); el.style.animation = '';
       });
     }
